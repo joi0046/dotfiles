@@ -1,4 +1,6 @@
 [
   "zed"
   "discord"
+  "bootvine"
+
 ]

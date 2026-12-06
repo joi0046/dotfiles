@@ -3,6 +3,10 @@
 {
   programs.git = {
     enable = true;
+    signing = {
+      format = "ssh";
+      signByDefault = true;
+    };
 
     settings = {
       init.defaultBranch = "main";
