@@ -7,7 +7,8 @@ in
 {
   
   imports = [
-    ./nix-gc.nix
+    #./nix-gc.nix
+    ./docker.nix
   ];
 
   home.activation.installPacmanPackages =

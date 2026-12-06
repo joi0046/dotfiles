@@ -14,5 +14,9 @@
     gc = "git commit -m";
     gp = "git push";
     gpl = "git pull";
+
+    hms = "nh home switch";
+    hmb = "nh home build";
+
   };
 }

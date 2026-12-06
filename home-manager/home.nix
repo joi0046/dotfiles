@@ -15,6 +15,7 @@
     ../apps/zen-browser
     ../apps/git
     ../modules/xdg
+    ../apps/shell/nh
   ];
 
   home.username = "joi0046";
