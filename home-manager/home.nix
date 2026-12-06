@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../hosts/ArchLinux
+    ../hosts/arch-linux
     ../modules/shell
     ../apps/shell/starship
     ../apps/shell/fzf
@@ -14,6 +14,7 @@
     ../apps/meltype
     ../apps/zen-browser
     ../apps/git
+    ../modules/xdg
   ];
 
   home.username = "joi0046";

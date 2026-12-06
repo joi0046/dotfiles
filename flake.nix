@@ -50,7 +50,7 @@
         };
 
         modules = commonModules ++ [
-          ./hosts/ArchLinux
+          ./hosts/arch-linux
         ];
       };
     };
