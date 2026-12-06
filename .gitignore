@@ -1,0 +1,3 @@
+# Git の個人設定ファイルを除外
+apps/git/gitconfig.local
+
