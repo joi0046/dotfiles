@@ -1,3 +1,15 @@
-# Git の個人設定ファイルを除外
-apps/git/gitconfig.local
+# Nix / Flakes
+result
+result-*
+.direnv/
 
+# Local secrets
+apps/git/gitconfig.local
+*.local
+
+# Editors / OS
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

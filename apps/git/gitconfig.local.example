@@ -1,0 +1,5 @@
+# ~/dotfiles/gitconfig.local.example
+
+[user]
+    name = example
+    email = example@example.con 
