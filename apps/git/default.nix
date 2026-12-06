@@ -1,13 +1,16 @@
 { ... }:
 
 {
-
   programs.git = {
     enable = true;
+
     settings = {
       init.defaultBranch = "main";
       pull.rebase = true;
-      include.path = "~/work/dotfile/apps/git/gitconfig.local"; #gitのconfig file読み取り
+
+      credential.helper = "!gh auth git-credential";
+
+      include.path = "~/work/dotfiles/apps/git/gitconfig.local";
     };
   };
 }
