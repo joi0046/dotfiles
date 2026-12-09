@@ -5,10 +5,11 @@ let
   packageArgs = lib.escapeShellArgs packages;
 in
 {
-  
+
   imports = [
     #./nix-gc.nix
     ./docker.nix
+    ./sddm/sddm.nix
   ];
 
   home.activation.installPacmanPackages =

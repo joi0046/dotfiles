@@ -16,6 +16,8 @@
     ../apps/git
     ../modules/xdg
     ../apps/shell/nh
+    ../modules/desktop
+    ../modules/desktop/input_method
   ];
 
   home.username = "joi0046";
