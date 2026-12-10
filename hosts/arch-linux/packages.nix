@@ -1,5 +1,4 @@
 [
-  "zed"
   "discord"
   "bootvine"
   "docker"

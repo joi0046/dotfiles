@@ -19,6 +19,11 @@
     ../modules/desktop
     ../modules/desktop/input_method
     ../apps/teams
+    ../apps/nodejs
+    ../apps/python3
+    ../apps/pipx
+    ../apps/zed
+    ../apps/uv
   ];
 
   home.username = "joi0046";

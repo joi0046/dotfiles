@@ -7,4 +7,8 @@
     PAGER = "less";
     MANPAGER = "less";
   };
+
+  home.sessionPath = [
+  "$HOME/.local/share/npm/bin"
+  ];
 }
