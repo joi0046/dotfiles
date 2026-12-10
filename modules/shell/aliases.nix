@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.zsh.shellAliases = {
     ".." = "cd ..";
     c = "clear";
@@ -17,6 +15,6 @@
 
     hms = "nh home switch";
     hmb = "nh home build";
-
+    sys-switch = "nix run 'github:numtide/system-manager' -- switch --sudo --flake ~/work/dotfiles";
   };
 }

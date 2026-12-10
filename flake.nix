@@ -30,35 +30,49 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    system-manager = {
+      url = "github:numtide/system-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs =
-    inputs@{
-      nixpkgs,
-      home-manager,
-      nixgl,
-      ...
-    }:
+  outputs = inputs @ {
+    self,
+    nixpkgs,
+    home-manager,
+    system-manager,
+    nixgl,
+    ...
+  }: let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
 
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+    commonModules = [
+      ./home-manager/home.nix
+    ];
+  in {
+    homeConfigurations."joi0046" = home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
 
-      commonModules = [
-        ./home-manager/home.nix
-      ];
-    in
-    {
-      homeConfigurations."joi0046" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-
-        extraSpecialArgs = {
-          inherit inputs;
-        };
-
-        modules = commonModules ++ [
-          ./hosts/arch-linux
-        ];
+      extraSpecialArgs = {
+        inherit inputs;
       };
+
+      modules =
+        commonModules
+        ++ [
+          ./hosts/arch-linux/default.nix
+        ];
     };
+
+    systemConfigs.default = system-manager.lib.makeSystemConfig {
+      specialArgs = {
+        inherit inputs;
+      };
+
+      modules = [
+        ./hosts/arch-linux/system.nix
+      ];
+    };
+  };
 }
