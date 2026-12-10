@@ -26,6 +26,7 @@
     ../apps/python/pipx
     ../apps/zed
     ../apps/python/uv
+    ../apps/gh
   ];
 
   home.username = "joi0046";
