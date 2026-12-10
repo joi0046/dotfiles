@@ -1,6 +1,8 @@
-{ config, pkgs, ... }:
-
 {
+  config,
+  pkgs,
+  ...
+}: {
   imports = [
     ../hosts/arch-linux
     ../modules/shell
@@ -20,10 +22,10 @@
     ../modules/desktop/input_method
     ../apps/teams
     ../apps/nodejs
-    ../apps/python3
-    ../apps/pipx
+    ../apps/python/python3
+    ../apps/python/pipx
     ../apps/zed
-    ../apps/uv
+    ../apps/python/uv
   ];
 
   home.username = "joi0046";
@@ -37,7 +39,6 @@
   };
 
   home.sessionVariables = {
-
   };
 
   programs.home-manager.enable = true;
@@ -47,5 +48,4 @@
   systemd.user.sessionVariables = {
     PATH = "$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH";
   };
-
 }
