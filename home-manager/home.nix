@@ -18,6 +18,7 @@
     ../apps/shell/nh
     ../modules/desktop
     ../modules/desktop/input_method
+    ../apps/teams
   ];
 
   home.username = "joi0046";
@@ -35,4 +36,11 @@
   };
 
   programs.home-manager.enable = true;
+
+  # modules/shell/environment.nix などに追記
+
+  systemd.user.sessionVariables = {
+    PATH = "$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH";
+  };
+
 }
