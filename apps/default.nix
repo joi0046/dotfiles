@@ -1,0 +1,22 @@
+{
+  imports = [
+    ./shell/starship
+    ./shell/fzf
+    ./shell/fastfetch
+    ./shell/eza
+    ./shell/bat
+    ./shell/nh
+    ./neovim
+    ./fcitx5
+    ./meltype
+    ./zen-browser
+    ./git
+    ./teams
+    ./nodejs
+    ./python/python3
+    ./python/pipx
+    ./python/uv
+    ./zed
+    ./gh
+  ];
+}

@@ -15,8 +15,5 @@
       share = true;
     };
 
-    initContent = ''
-      export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
-    '';
   };
 }

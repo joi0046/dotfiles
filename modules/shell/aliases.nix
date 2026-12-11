@@ -1,4 +1,6 @@
-{...}: {
+{...}:
+
+{
   programs.zsh.shellAliases = {
     ".." = "cd ..";
     c = "clear";
