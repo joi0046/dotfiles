@@ -13,3 +13,4 @@ apps/git/gitconfig.local
 *~
 .DS_Store
 Thumbs.db
+.commandcode
