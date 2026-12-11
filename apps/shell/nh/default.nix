@@ -1,5 +1,5 @@
 # apps/shell/nh/default.nix
-{ pkgs, ... }:
+{ pkgs, dotfilesDir, ... }:
 
 {
   home.packages = with pkgs; [
@@ -8,7 +8,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/joi0046/work/dotfiles";
+    flake = dotfilesDir;
 
     clean = {
       enable = true;

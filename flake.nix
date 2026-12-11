@@ -43,15 +43,17 @@
     ...
   }: let
     system = "x86_64-linux";
+    # 自分の環境に合わせて変更するのは username（clone 先が違う場合のみ dotfilesDir）
     username = "joi0046";
-    homeDirectory = "/home/joi0046";
+    homeDirectory = "/home/${username}";
+    dotfilesDir = "${homeDirectory}/work/dotfiles";
     pkgs = nixpkgs.legacyPackages.${system};
   in {
     homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
 
       extraSpecialArgs = {
-        inherit inputs username homeDirectory;
+        inherit inputs username homeDirectory dotfilesDir;
       };
 
       modules = [ ./hosts/arch-linux/home ];
