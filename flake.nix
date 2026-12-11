@@ -37,42 +37,50 @@
   };
 
   outputs = inputs @ {
-    self,
     nixpkgs,
     home-manager,
     system-manager,
-    nixgl,
     ...
   }: let
     system = "x86_64-linux";
+    username = "joi0046";
+    homeDirectory = "/home/joi0046";
     pkgs = nixpkgs.legacyPackages.${system};
-
-    commonModules = [
-      ./home-manager/home.nix
-    ];
   in {
-    homeConfigurations."joi0046" = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
 
       extraSpecialArgs = {
-        inherit inputs;
+        inherit inputs username homeDirectory;
       };
 
-      modules =
-        commonModules
-        ++ [
-          ./hosts/arch-linux/default.nix
-        ];
+      modules = [ ./hosts/arch-linux/home ];
     };
 
     systemConfigs.default = system-manager.lib.makeSystemConfig {
       specialArgs = {
-        inherit inputs;
+        inherit inputs username;
+        hostSystem = system;
       };
 
-      modules = [
-        ./hosts/arch-linux/system.nix
-      ];
+      modules = [ ./hosts/arch-linux/system ];
+    };
+
+    checks.${system} = {
+      statix = pkgs.runCommand "statix-check" {
+        nativeBuildInputs = [ pkgs.statix ];
+      } ''
+        cd ${./.}
+        statix check .
+        touch $out
+      '';
+
+      deadnix = pkgs.runCommand "deadnix-check" {
+        nativeBuildInputs = [ pkgs.deadnix ];
+      } ''
+        deadnix --fail ${./.}
+        touch $out
+      '';
     };
   };
 }

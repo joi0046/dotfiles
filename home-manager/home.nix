@@ -1,4 +1,4 @@
-{ ... }:
+{ username, homeDirectory, ... }:
 
 {
   imports = [
@@ -8,9 +8,10 @@
     ../apps
   ];
 
-  home.username = "joi0046";
-  home.homeDirectory = "/home/joi0046";
-  home.stateVersion = "26.11";
+  home = {
+    inherit username homeDirectory;
+    stateVersion = "26.11";
+  };
 
   programs.home-manager.enable = true;
 
