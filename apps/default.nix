@@ -18,5 +18,6 @@
     ./python/uv
     ./zed
     ./gh
+    ./thunderbird
   ];
 }
