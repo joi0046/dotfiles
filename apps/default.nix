@@ -19,5 +19,6 @@
     ./zed
     ./gh
     ./thunderbird
+    ./gnome-keyring
   ];
 }
