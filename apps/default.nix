@@ -6,6 +6,7 @@
     ./shell/eza
     ./shell/bat
     ./shell/nh
+    ./shell/direnv
     ./neovim
     ./fcitx5
     ./meltype

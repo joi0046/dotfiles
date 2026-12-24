@@ -36,53 +36,84 @@
     };
   };
 
-  outputs = inputs @ {
-    nixpkgs,
-    home-manager,
-    system-manager,
-    ...
-  }: let
-    system = "x86_64-linux";
-    # 自分の環境に合わせて変更するのは username（clone 先が違う場合のみ dotfilesDir）
-    username = "joi0046";
-    homeDirectory = "/home/${username}";
-    dotfilesDir = "${homeDirectory}/work/dotfiles";
-    pkgs = nixpkgs.legacyPackages.${system};
-  in {
-    homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
+  outputs =
+    inputs@{
+      nixpkgs,
+      home-manager,
+      system-manager,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      # 自分の環境に合わせて変更するのは username（clone 先が違う場合のみ dotfilesDir）
+      username = "joi0046";
+      homeDirectory = "/home/${username}";
+      dotfilesDir = "${homeDirectory}/work/dotfiles";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
 
-      extraSpecialArgs = {
-        inherit inputs username homeDirectory dotfilesDir;
+        extraSpecialArgs = {
+          inherit
+            inputs
+            username
+            homeDirectory
+            dotfilesDir
+            ;
+        };
+
+        modules = [ ./hosts/arch-linux/home ];
       };
 
-      modules = [ ./hosts/arch-linux/home ];
-    };
+      systemConfigs.default = system-manager.lib.makeSystemConfig {
+        specialArgs = {
+          inherit inputs username;
+          hostSystem = system;
+        };
 
-    systemConfigs.default = system-manager.lib.makeSystemConfig {
-      specialArgs = {
-        inherit inputs username;
-        hostSystem = system;
+        modules = [ ./hosts/arch-linux/system ];
       };
 
-      modules = [ ./hosts/arch-linux/system ];
-    };
+      checks.${system} = {
+        statix =
+          pkgs.runCommand "statix-check"
+            {
+              nativeBuildInputs = [ pkgs.statix ];
+            }
+            ''
+              cd ${./.}
+              statix check .
+              touch $out
+            '';
 
-    checks.${system} = {
-      statix = pkgs.runCommand "statix-check" {
-        nativeBuildInputs = [ pkgs.statix ];
-      } ''
-        cd ${./.}
-        statix check .
-        touch $out
-      '';
+        deadnix =
+          pkgs.runCommand "deadnix-check"
+            {
+              nativeBuildInputs = [ pkgs.deadnix ];
+            }
+            ''
+              deadnix --fail ${./.}
+              touch $out
+            '';
+      };
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          # Language server
+          nixd
 
-      deadnix = pkgs.runCommand "deadnix-check" {
-        nativeBuildInputs = [ pkgs.deadnix ];
-      } ''
-        deadnix --fail ${./.}
-        touch $out
-      '';
+          # Formatter
+          nixfmt
+
+          # Lint
+          statix
+          deadnix
+
+          # Utilities
+          nvd
+          nix-tree
+        ];
+      };
     };
-  };
 }
