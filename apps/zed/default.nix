@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
 {
+  config,
+  pkgs,
+  ...
+}: {
   # zed-editor
   programs.zed-editor = {
     enable = true;
@@ -12,8 +15,8 @@
 
       # 現在の設定（clangd / g++ / lldb）用
       clang-tools # clangd を提供
-      gcc         # g++ を提供
-      lldb        # デバッガ用
+      gcc # g++ を提供
+      lldb # デバッガ用
 
       # 他の拡張機能（lua, dockerfile, harper 等）の LSP 起動安定化用
       lua-language-server
@@ -66,6 +69,8 @@
 
       hide_mouse = "on_typing";
       format_on_save = "on";
+      tab_size = 4;
+      hard_tabs = false;
 
       ui_font_family = "sans-serif";
       ui_font_size = 15;
@@ -108,10 +113,10 @@
 
       languages = {
         HTML = {
-          tab_size = 2;
+          tab_size = 4;
         };
         ERB = {
-          tab_size = 2;
+          tab_size = 4;
         };
         Nix = {
           language_servers = [
@@ -122,7 +127,7 @@
           formatter = {
             external = {
               command = "alejandra";
-              arguments = [ "--quiet" "--" ];
+              arguments = ["--quiet" "--"];
             };
           };
         };
@@ -187,7 +192,7 @@
 
           "ctrl-alt-n" = [
             "task::Spawn"
-            { task_name = "Run with qrun"; }
+            {task_name = "Run with qrun";}
           ];
         };
       }

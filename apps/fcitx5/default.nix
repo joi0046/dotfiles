@@ -1,7 +1,8 @@
-
-{ inputs, pkgs, ... }:
-
 {
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     inputs.nix-hazkey.homeModules.hazkey
   ];
@@ -29,22 +30,4 @@
     SDL_IM_MODULE = "fcitx";
     GLFW_IM_MODULE = "ibus";
   };
-
-  xdg = {
-    autostart.enable = true;
-    desktopEntries.fcitx5 = {
-      name = "Fcitx5";
-      exec = "${pkgs.fcitx5}/bin/fcitx5 -d";
-      terminal = false;
-      categories = [ "System" ];
-    };
-
-    configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
-      [Desktop Entry]
-      Type=Application
-      Name=Fcitx 5
-      Hidden=true
-    '';
-  };
 }
-
